@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Joshua — Portfolio</title>
+    <meta
+      name="description"
+      content="Joshua — Frontend Developer. Crafting digital experiences that matter."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f8fb;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --accent: #6c63ff;
+        --accent-2: #00d9ff;
+        --glass: rgba(255, 255, 255, 0.7);
+        --radius: 16px;
+        --shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+        --max-width: 1200px;
+      }
+      * {
+        box-sizing: border-box;
+        text-decoration: none;
+        scroll-behavior: smooth;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: #111827;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+
+      /* ===========================
+       LOADER
+       =========================== */
+      #loader {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #ffffff, #f3f6ff);
+        z-index: 9999;
+        transition: opacity 0.6s ease, visibility 0.6s;
+      }
+      #loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .loader-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        align-items: center;
+      }
+      .loader-dot {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 8px solid rgba(0, 0, 0, 0.06);
+        border-top-color: var(--accent);
+        animation: spin 1s linear infinite;
+        box-shadow: 0 8px 30px rgba(106, 90, 255, 0.12);
+      }
+      .loader-text {
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ===========================
+       LAYOUT / NAV
+       =========================== */
+      header {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 5%;
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 6px 22px rgba(12, 16, 24, 0.04);
+        transition: padding 0.25s ease, background 0.3s ease;
+      }
+      header.shrink {
+        padding: 12px 5%;
+        background: rgba(255, 255, 255, 0.92);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: inline-grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 18px;
+        box-shadow: 0 6px 20px rgba(108, 99, 255, 0.18);
+      }
+      .brand h1 {
+        font-size: 16px;
+        margin: 0;
+        font-weight: 700;
+      }
+
+      nav.desktop {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      nav.desktop a {
+        color: #111827;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 10px;
+        border-radius: 8px;
+        transition: background 0.15s, color 0.15s;
+      }
+      nav.desktop a.active {
+        background: linear-gradient(
+          90deg,
+          rgba(108, 99, 255, 0.12),
+          rgba(0, 217, 255, 0.06)
+        );
+        color: var(--accent);
+      }
+      nav.desktop a:hover {
+        color: var(--accent);
+      }
+
+      /* mobile menu button */
+      .hamburger {
+        display: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border: 1px solid #eef2ff;
+        cursor: pointer;
+      }
+      .hamburger span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: #374151;
+        border-radius: 2px;
+        position: relative;
+      }
+      .hamburger span::before,
+      .hamburger span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 20px;
+        height: 2px;
+        background: #374151;
+        border-radius: 2px;
+      }
+      .hamburger span::before {
+        top: -7px;
+      }
+      .hamburger span::after {
+        top: 7px;
+      }
+
+      /* ===========================
+       HERO
+       =========================== */
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 48px;
+        padding: 120px 0 80px;
+        min-height: calc(100vh - 120px);
+      }
+      .hero-left {
+        flex: 1;
+        max-width: 640px;
+      }
+      .badge {
+        display: inline-block;
+        background: linear-gradient(
+          90deg,
+          rgba(108, 99, 255, 0.12),
+          rgba(0, 217, 255, 0.06)
+        );
+        color: var(--accent);
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        font-size: 13px;
+        letter-spacing: 0.2px;
+      }
+      .hero-title {
+        font-size: 36px;
+        line-height: 1.2;
+        margin-bottom: 16px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.6px;
+      }
+      .hero-sub {
+        color: var(--muted);
+        font-size: 16px;
+        margin-bottom: 26px;
+        max-width: 60ch;
+      }
+      .cta-row {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+      }
+      .btn.primary {
+        background: linear-gradient(90deg, var(--accent), #4b45e6);
+        color: #fff;
+        box-shadow: 0 8px 30px rgba(108, 99, 255, 0.14);
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 2px solid rgba(16, 24, 40, 0.06);
+        color: #0f172a;
+      }
+
+      /* hero right: avatar card */
+      .hero-right {
+        width: 460px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+      }
+      .avatar-card {
+        width: 420px;
+        height: 420px;
+        border-radius: 24px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .avatar-card:hover {
+        transform: translateY(-10px);
+      }
+      .avatar-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* decorative floating shapes */
+      .shape {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(28px);
+        opacity: 0.15;
+      }
+      .shape.s1 {
+        width: 220px;
+        height: 220px;
+        background: linear-gradient(90deg, var(--accent), #8cf4ff);
+        left: -40px;
+        top: -40px;
+      }
+      .shape.s2 {
+        width: 140px;
+        height: 140px;
+        background: linear-gradient(90deg, #ffd6ea, var(--accent));
+        right: -30px;
+        bottom: -20px;
+      }
+
+      /* ===========================
+       SECTIONS (about, skills, projects, contact)
+       =========================== */
+      section {
+        padding: 70px 0;
+      }
+      .section-title {
+        font-size: 50px;
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 800;
+        color: #4b45e6;
+      }
+      .about-text {
+        max-width: 900px;
+        margin: 0 auto;
+        color: var(--muted);
+        text-align: center;
+        font-size: 17px;
+      }
+
+      /* stats row */
+      .stats {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+      .stat {
+        background: var(--card);
+        padding: 45px 22px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        min-width: 150px;
+        text-align: center;
+      }
+      .stat h3 {
+        margin: 0;
+        font-size: 20px;
+        color: #0b1220;
+      }
+      .stat p {
+        margin: 0;
+        color: var(--muted);
+        font-weight: 600;
+        margin-top: 6px;
+      }
+
+      /* skills */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        max-width: 900px;
+        margin: 24px auto 0;
+      }
+      .skill-card {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .skill-name {
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .skill-bar {
+        height: 10px;
+        background: #eef2ff;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .skill-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border-radius: 999px;
+        transition: width 1.1s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+
+      /* projects */
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .project-card {
+        background: var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition: transform 0.25s ease;
+      }
+      .project-card:hover {
+        transform: translateY(-8px);
+      }
+      .project-card img {
+        width: 100%;
+        height: 185px;
+        object-fit: cover;
+        display: block;
+      }
+      .project-body {
+        padding: 24px;
+      }
+      .project-body h4 {
+        margin: 0 0 8px 0;
+      }
+      .project-body p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* contact */
+      .contact-wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .contact-wrap input,
+      .contact-wrap textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #e6e8f0;
+        background: #fff;
+      }
+      .contact-wrap textarea {
+        min-height: 140px;
+        resize: vertical;
+        grid-column: 1/3;
+      }
+      .contact-actions {
+        grid-column: 1/3;
+        display: flex;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .small-muted {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      /* footer */
+      footer {
+        padding: 32px 0;
+        text-align: center;
+        color: #fff;
+        background: #0b1220;
+        margin-top: 40px;
+      }
+
+      /* modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 23, 0.6);
+        z-index: 3000;
+        padding: 28px;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .modal-card {
+        background: var(--card);
+        max-width: 960px;
+        width: 100%;
+        padding: 30px;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(2, 6, 23, 0.35);
+      }
+      .modal-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .modal-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .modal-body {
+        padding: 20px;
+      }
+      .modal-body h3 {
+        margin-top: 0;
+      }
+      .modal-close {
+        position: absolute;
+        right: 28px;
+        top: 28px;
+        background: #fff;
+        border-radius: 10px;
+        padding: 8px 10px;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+      }
+
+      /* responsive */
+      @media (max-width: 1100px) {
+        .project-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 4rem;
+        }
+        .hero-right {
+          width: 380px;
+        }
+        .avatar-card {
+          width: 360px;
+          height: 360px;
+        }
+      }
+      @media (max-width: 800px) {
+        nav.desktop {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero {
+          flex-direction: column;
+          gap: 30px;
+          padding-top: 110px;
+          margin: 5%;
+        }
+        .hero-title {
+          font-size: 30px;
+          line-height: 1.3;
+        }
+        .hero-right {
+          width: 100%;
+        }
+        .avatar-card {
+          width: 92%;
+          height: auto;
+          aspect-ratio: 1/1;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* little helper animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOADER -->
+    <div id="loader" aria-hidden="false">
+      <div class="loader-wrap" role="status" aria-live="polite">
+        <div class="loader-dot" aria-hidden="true"></div>
+        <div class="loader-text">Preparing portfolio...</div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <header id="site-header" role="banner">
+      <a class="brand" href="#home" aria-label="Joshua Home">
+        <span class="logo">NJ</span>
+        <h1 style="font-size: 14px; margin: 0">Joshua</h1>
+      </a>
+
+      <nav class="desktop" role="navigation" aria-label="Primary">
+        <a href="#about" data-link>About</a>
+        <a href="#skills" data-link>Skills</a>
+        <a href="#projects" data-link>Projects</a>
+        <a href="#contact" data-link>Contact</a>
+      </nav>
+
+      <button
+        class="hamburger"
+        id="mobile-toggle"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >
+        <span></span>
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <main id="home">
+      <section class="hero container">
+        <div class="hero-left">
+          <div class="badge">Frontend Developer</div>
+          <h2 class="hero-title reveal">
+            Crafting Interactive and Responsive Web Experiences
+          </h2>
+          <p class="hero-sub reveal">
+            I build modern, responsive, and user-friendly websites that turn
+            ideas into reality — with a focus on clean UI, performance and
+            delightful interactions.
+          </p>
+          <div class="cta-row reveal" style="margin-top: 8px">
+            <a class="btn primary" href="#projects" role="button"
+              >View My Works</a
+            >
+            <a class="btn ghost" href="#contact" role="button">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="false">
+          <div class="avatar-card" role="img" aria-label="Developer avatar">
+            <!-- placeholder avatar image (you can replace with your upload) -->
+            <img src="images/My portfolio img.jpg" alt="avatar placeholder" />
+            <div class="shape s1" aria-hidden="true"></div>
+            <div class="shape s2" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" aria-labelledby="about-title">
+        <h3 id="about-title" class="section-title reveal">About Me</h3>
+        <p class="about-text reveal">
+          I'm <strong>Joshua</strong>, a frontend developer who loves building
+          clean and responsive interfaces using HTML, CSS, JavaScript and modern
+          frameworks like React and Tailwind. I enjoy turning complex problems
+          into simple, beautiful and intuitive user experiences.
+        </p>
+        <br />
+        <div class="stats" style="margin-top: 26px">
+          <div class="stat reveal">
+            <h3>2+</h3>
+            <p>Years building products</p>
+          </div>
+          <div class="stat reveal">
+            <h3>Work Style</h3>
+            <p>Passionate about teamwork</p>
+          </div>
+          <div class="stat reveal">
+            <h3>Freelance & Remote</h3>
+            <p>Available for work</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" aria-labelledby="skills-title">
+        <h3 id="skills-title" class="section-title reveal">Skills</h3>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-name">HTML &amp; Accessibility</div>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-fill" data-value="95"></div>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-name">CSS / Animations</div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-value="90"></div>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-name">JavaScript (ES6+)</div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-value="70"></div>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-name">React / Frontend tooling</div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-value="60"></div>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-name">Tailwind CSS</div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-value="90"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" aria-labelledby="projects-title">
+        <h3 id="projects-title" class="section-title reveal">Projects</h3>
+        <div class="project-grid" role="list">
+          <!-- Project card 1 -->
+          <article
+            class="project-card reveal"
+            data-project='{"title":"Apex Clothing","desc":"E-commerce frontend for clothing brand with cart and product filtering.","img":"images/Screenshot 2025-12-10 004806.png","live":"https://nj-tennis-web.vercel.app/","code":"https://github.com/yourusername/apex-clothing"}'
+            tabindex="0"
+            role="listitem"
+          >
+            <img
+              alt="Apex project screenshot"
+              src="images/Screenshot 2025-12-10 004806.png"
+            />
+            <div class="project-body">
+              <h4>Apex Clothing Website</h4>
+              <p>
+                Shop the latest trends and must-have essentials all in one
+                place. Fast, easy, and secure shopping for everything you love.
+              </p>
+              <br />
+              <p><strong>Technologies : Html, Css & Javascript</strong></p>
+              <br />
+              <a
+                href="https://nj-apex-site.vercel.app/"
+                class="btn primary"
+                target="_blank"
+                >View Live</a
+              >
+              <a href="" class="btn ghost" target="">Source</a>
+            </div>
+          </article>
+
+          <!-- Project card 2 -->
+          <article
+            class="project-card reveal"
+            data-project='{"title":"Tennis Club","desc":"Landing page and booking UI for a tennis club.","img":"images/Screenshot 2025-12-10 005041.png","live":"https://nj-tennis-web.vercel.app/","code":"https://github.com/yourusername/apex-clothing"}'
+            tabindex="0"
+            role="listitem"
+          >
+            <img
+              alt="Tennis club screenshot"
+              src="images/Screenshot 2025-12-10 005041.png"
+            />
+            <div class="project-body">
+              <h4>Tennis Club Website</h4>
+              <p>
+                Serve up your passion for tennis with tips, gear, and training
+                insights. Elevate your game, on and off the court.
+              </p>
+              <br />
+              <p><strong>Technologies : React & Tailwind</strong></p>
+              <br />
+              <a
+                href="https://nj-tennis-web.vercel.app/"
+                class="btn primary"
+                target="_blank"
+                >View Live</a
+              >
+              <a href="" class="btn ghost" target="">Source</a>
+            </div>
+          </article>
+
+          <!-- Project card 3 -->
+          <article
+            class="project-card reveal"
+            data-project='{"title":"Luxury Hotel","desc":"High-end hotel brochure site with animations and booking form.","img":"images/Screenshot 2025-12-10 005224.png","live":"https://nj-tennis-web.vercel.app/","code":"https://github.com/yourusername/apex-clothing"}'
+            tabindex="0"
+            role="listitem"
+          >
+            <img
+              alt="Hotel screenshot"
+              src="images/Screenshot 2025-12-10 005224.png"
+            />
+            <div class="project-body">
+              <h4>Luxury Hotel Site</h4>
+              <p>
+                "Experience comfort, luxury, and exceptional service in every
+                stay. Book your perfect getaway with ease and peace of mind.
+              </p>
+              <br />
+              <p><strong>Technologies : React & Tailwind</strong></p>
+              <br />
+              <a
+                href="https://nj-luxury-hotel-web.vercel.app/"
+                class="btn primary"
+                target="_blank"
+                >View Live</a
+              >
+              <a href="" class="btn ghost" target="">Source</a>
+            </div>
+          </article>
+          <!-- Project card 4 -->
+          <article
+            class="project-card reveal"
+            data-project='{"title":"NFT Site","desc":"Basic NFT Landing Page.","img":"images/Screenshot 2025-12-10 005421.png","live":"https://nj-tennis-web.vercel.app/","code":"https://github.com/yourusername/apex-clothing"}'
+            tabindex="0"
+            role="listitem"
+          >
+            <img
+              alt="Hotel screenshot"
+              src="images/Screenshot 2025-12-10 005421.png"
+            />
+            <div class="project-body">
+              <h4>NFT Site</h4>
+              <p>
+                Discover, collect, and trade unique digital art securely. Unlock
+                the world of NFTs and own a piece of the future.
+              </p>
+              <br />
+              <p><strong>Technologies : React & Tailwind</strong></p>
+              <br />
+              <a
+                href="https://nj-nft-gaming.vercel.app/"
+                class="btn primary"
+                target="_blank"
+                >View Live</a
+              >
+              <a href="" class="btn ghost" target="">Source</a>
+            </div>
+          </article>
+          <!-- Project card 5 -->
+          <article
+            class="project-card reveal"
+            data-project='{"title":"Fashion Business Site","desc":"High-end Fashion site with animations.","img":"images/Screenshot 2025-11-02 001958.png","live":"https://nj-tennis-web.vercel.app/","code":"https://github.com/yourusername/apex-clothing"}'
+            tabindex="0"
+            role="listitem"
+          >
+            <img
+              alt="Fashion screenshot"
+              src="images/Screenshot 2025-11-02 001958.png"
+            />
+            <div class="project-body">
+              <h4>Fashion Business Site</h4>
+              <p>
+                Elevate your style with curated fashion pieces. Timeless
+                designs, modern trends, and effortless elegance.
+              </p>
+              <br />
+              <p><strong>Technologies : React & Tailwind</strong></p>
+              <br />
+              <a
+                href="https://nj-stitches-hub.vercel.app/"
+                class="btn primary"
+                target="_blank"
+                >View Live</a
+              >
+              <a href="" class="btn ghost" target="">Source</a>
+            </div>
+          </article>
+          <!-- Project card 6 -->
+          <article
+            class="project-card reveal"
+            data-project='{"title":"CoinPay","desc":"Site based on the Cryto World.","img":"images/Screenshot 2025-12-10 005531.png","live":"https://nj-tennis-web.vercel.app/","code":"https://github.com/yourusername/apex-clothing"}'
+            tabindex="0"
+            role="listitem"
+          >
+            <img
+              alt="CoinPay screenshot"
+              src="images/Screenshot 2025-12-10 005531.png"
+            />
+            <div class="project-body">
+              <h4>CoinPay</h4>
+              <p>
+                Fast, secure, and seamless crypto payments at your fingertips.
+                Manage, send, and receive digital assets with confidence.
+              </p>
+              <br />
+              <p><strong>Technologies : React & Tailwind</strong></p>
+              <br />
+              <a
+                href="https://nj-coinpay.vercel.app/"
+                class="btn primary"
+                target="_blank"
+                >View Live</a
+              >
+              <a href="" class="btn ghost" target="">Source</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" aria-labelledby="contact-title">
+        <h3 id="contact-title" class="section-title reveal">Contact</h3>
+        <form id="contact-form" class="contact-wrap reveal" novalidate>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            required
+            aria-label="Your name"
+          />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Your email"
+            required
+            aria-label="Your email"
+          />
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Your message"
+            required
+            aria-label="Your message"
+          ></textarea>
+          <div class="contact-actions">
+            <button type="submit" class="btn primary">Send Message</button>
+          </div>
+          <div
+            class="small-muted"
+            id="contact-feedback"
+            aria-live="polite"
+          ></div>
+        </form>
+      </section>
+
+      <div style="height: 36px"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div
+        style="
+          max-width: var(--max-width);
+          margin: 0 auto;
+          padding: 20px;
+          color: #fff;
+          text-align: center;
+        "
+      >
+        <div style="font-weight: 700">Joshua</div>
+
+        <!-- Social Links -->
+        <div style="margin: 10px 0">
+          <a
+            href="https://wa.me/08056364802"
+            target="_blank"
+            aria-label="WhatsApp"
+            style="color: #fff; margin: 0 8px; font-size: 20px"
+          >
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/joshua-njoku-9524b9369?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank"
+            aria-label="LinkedIn"
+            style="color: #fff; margin: 0 8px; font-size: 20px"
+          >
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a
+            href="https://github.com/NJWILD"
+            target="_blank"
+            aria-label="GitHub"
+            style="color: #fff; margin: 0 8px; font-size: 20px"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+
+        <div style="opacity: 0.8; margin-top: 8px; font-size: 14px">
+          © <span id="year"></span> Joshua — Built with care
+        </div>
+      </div>
+    </footer>
+
+    <!-- Font Awesome CDN for icons (add in <head> if not already) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      // ------------------------
+      // Utilities & initial state
+      // ------------------------
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // ---------
+      // Loader
+      // ---------
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          const loader = $("#loader");
+          loader.classList.add("hidden");
+          loader.setAttribute("aria-hidden", "true");
+        }, 700);
+      });
+
+      // ------------------------
+      // Header shrink on scroll
+      // ------------------------
+      const header = $("#site-header");
+      const navLinks = $$("nav.desktop a[data-link]");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 60) header.classList.add("shrink");
+        else header.classList.remove("shrink");
+
+        const fromTop = window.scrollY + 100;
+        navLinks.forEach((link) => {
+          const section = document.querySelector(link.getAttribute("href"));
+          if (!section) return;
+          if (
+            section.offsetTop <= fromTop &&
+            section.offsetTop + section.offsetHeight > fromTop
+          ) {
+            navLinks.forEach((l) => l.classList.remove("active"));
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // ------------------------
+      // Mobile menu (simple)
+      // ------------------------
+      const mobileToggle = $("#mobile-toggle");
+      let mobileOpen = false;
+      mobileToggle.addEventListener("click", () => {
+        mobileOpen = !mobileOpen;
+        mobileToggle.setAttribute("aria-expanded", mobileOpen);
+        const navExists = $("#mobileNav");
+        if (mobileOpen && !navExists) {
+          const nav = document.createElement("div");
+          nav.id = "mobileNav";
+          nav.style.position = "fixed";
+          nav.style.top = header.getBoundingClientRect().bottom + "px";
+          nav.style.right = "24px";
+          nav.style.background = "#fff";
+          nav.style.padding = "14px";
+          nav.style.borderRadius = "12px";
+          nav.style.boxShadow = "0 10px 40px rgba(2,6,23,0.08)";
+          nav.style.zIndex = 1200;
+          nav.innerHTML =
+            '<a href="#about" style="display:block;padding:8px 6px">About</a><a href="#skills" style="display:block;padding:8px 6px">Skills</a><a href="#projects" style="display:block;padding:8px 6px">Projects</a><a href="#contact" style="display:block;padding:8px 6px">Contact</a>';
+          document.body.appendChild(nav);
+          setTimeout(() => document.addEventListener("click", closeMobile), 10);
+        } else {
+          closeMobile();
+        }
+      });
+      function closeMobile(e) {
+        const nav = $("#mobileNav");
+        if (nav) nav.remove();
+        mobileOpen = false;
+        mobileToggle.setAttribute("aria-expanded", false);
+        document.removeEventListener("click", closeMobile);
+      }
+
+      // ------------------------
+      // Smooth scroll for anchor links
+      // ------------------------
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (href.length > 1) {
+            e.preventDefault();
+            const el = document.querySelector(href);
+            if (!el) return;
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // ------------------------
+      // Scroll reveal (IntersectionObserver)
+      // ------------------------
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              const fill = entry.target.querySelectorAll(".skill-fill");
+              fill.forEach((f) => {
+                const val = f.getAttribute("data-value") || 80;
+                f.style.width = val + "%";
+              });
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // ------------------------
+      // Contact form (client-side only)
+      // ------------------------
+      const contactForm = $("#contact-form");
+      const feedback = $("#contact-feedback");
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        feedback.textContent = "";
+        const name = $("#name").value.trim();
+        const email = $("#email").value.trim();
+        const message = $("#message").value.trim();
+        if (!name || !email || !message) {
+          feedback.textContent = "Please complete all fields.";
+          return;
+        }
+        if (!/^\S+@\S+\.\S+$/.test(email)) {
+          feedback.textContent = "Please enter a valid email.";
+          return;
+        }
+        feedback.textContent = "Sending message...";
+        setTimeout(() => {
+          feedback.textContent =
+            "Thanks — your message was received (demo). I will reply soon!";
+          contactForm.reset();
+        }, 800);
+      });
+
+      // final: reveal any elements already in view
+      document.querySelectorAll(".reveal").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) el.classList.add("visible");
+      });
+
+      console.log("Portfolio template initialized (links removed)");
+    </script>
+  </body>
+</html>
